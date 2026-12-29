@@ -1,1 +1,1 @@
-| `/record` | These commands print or copy the path of, print, or open the most recent principal record, open or print any record by name, and open or print the last record or text worked on. |
+| `/record` | These commands print or copy the path of, print, or open the most recent principal record, open or print any record by name, open or print the last record or text worked on, and copy the body of either to the clipboard. |
