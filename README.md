@@ -104,7 +104,7 @@ foundation  →  (nothing — the base every other package builds on)
 - **`git subtree` can only place files inside a package directory.** So a tool a Slasher project runs has to live in some package. There is nowhere else for it to be delivered.
 - **It has to be a package that is always there.** Foundation is the only one — every other package includes it, so a project running Slasher at all has foundation.
 
-So `install.sh`, `update-packages.sh`, `session-start.sh`, `startup-display.sh`, `statusline.sh`, `list-projects.sh`, `read-project-setting.sh`, and `recent-changes.sh` are here. The **authoring** tools are not. `install-all.sh` and `report-direct-package-commits.sh` sit unpackaged at the root of the composite repository. Only the composite publishes, and a Slasher project never runs them.
+So `install.sh`, `update-packages.sh`, `session-start.sh`, `startup-display.sh`, `statusline.sh`, `list-projects.sh`, `read-project-setting.sh`, `recent-changes.sh`, `upcoming-changes.sh`, and `format-changes.sh` are here. The **authoring** tools are not. `install-all.sh` and `report-direct-package-commits.sh` sit unpackaged at the root of the composite repository. Only the composite publishes, and a Slasher project never runs them.
 
 **`list-projects.sh` is packaged because it is not an authoring tool**, though it sat with them until 2026-08-07. It reports the Slasher projects **on this machine**, reading a per-machine registry at `~/.config/slasher/projects.toml`, in which each project is a `[[project]]` entry naming its root. So it is **machine-scoped** where the rest of this package is project-scoped. The operator who wants it is anyone who installed Slasher into more than one project, rather than whoever maintains Slasher.
 
@@ -113,6 +113,8 @@ The authoring tools run **against the packages**. This one runs **beside project
 **`read-project-setting.sh` reads one project's own entry in the same registry**: a `[[project]]` table whose `path` is the project's root, as in `journal = "private"`. A setting kept there is per machine, and leaves nothing in the project's files.
 
 **`recent-changes.sh` shows what was added to and changed in Slasher over the past days**, 14 where no number is given, for `/slasher recent`. It reads the project's own git history, where each update is recorded, and reaches no network.
+
+**`upcoming-changes.sh` shows the changes that are published and not yet applied to the project**, for `/slasher upcoming`. It reads each installed package's repository, and applies nothing. `format-changes.sh` prints the form the two share.
 
 **Being installed into every project means a copy per project, and one registry.** Each copy reads the same file and reports the same set, so an operator runs whichever copy is nearest rather than the right one.
 

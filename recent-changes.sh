@@ -117,38 +117,11 @@ before=$(git rev-list -1 --first-parent --before="$start" HEAD)
 earlier=
 [ -z "$before" ] || earlier=$(commands_at "$before")
 if [ -n "$earlier" ]; then
-  new=$(
-    commands_at HEAD | while IFS= read -r name; do
-      printf '%s\n' "$earlier" | grep -qxF -e "$name" && continue
-      path=$(git ls-tree -r --name-only HEAD -- "$system" | grep -F "/skills/$name/SKILL.md" | head -1)
-      # A command such as /! has a skill named in words, so its name is read from the skill's text.
-      git show "HEAD:$path" | awk -v name="$name" '
-        /^description: / && description == "" { description = substr($0, 14) }
-        typed == "" && /^The operator typed `\// { typed = $0; sub(/^The operator typed `/, "", typed); sub(/[ `].*/, "", typed) }
-        END { print "- `" (typed == "" ? "/" name : typed) "`: " description }'
-    done | LC_ALL=C sort
-  )
-  if [ -n "$new" ]; then
-    printf '\n**New commands**\n\n%s\n' "$new"
-  fi
+  commands_at HEAD | while IFS= read -r name; do
+    printf '%s\n' "$earlier" | grep -qxF -e "$name" && continue
+    path=$(git ls-tree -r --name-only HEAD -- "$system" | grep -F "/skills/$name/SKILL.md" | head -1)
+    git show "HEAD:$path" | "$system/foundation/format-changes.sh" command "$name"
+  done | "$system/foundation/format-changes.sh" commands
 fi
 
-# A change made to several packages on one day is one row. More than three are counted, not named,
-# to keep the column short. The day's parts are joined by non-breaking spaces, so it stays whole.
-printf '\n**Changes**\n\n|  | Package | Change |\n|---|---|---|\n'
-printf '%s\n' "$rows" | awk -F '\t' -v space="$(printf '\302\240')" '
-  {
-    key = $1 "\t" $3
-    if (!(key in count)) { order[++rows] = key; day[key] = $1; change[key] = $3 }
-    packages[key] = packages[key] (count[key]++ ? ", " : "") $2
-  }
-  END {
-    for (i = 1; i <= rows; i++) {
-      key = order[i]
-      gsub(/ /, space, day[key])
-      parts = split(change[key], part, /[|]/)
-      text = part[1]
-      for (j = 2; j <= parts; j++) text = text "\\|" part[j]
-      print "| " day[key] " | " (count[key] > 3 ? count[key] " packages" : packages[key]) " | " text " |"
-    }
-  }'
+printf '%s\n' "$rows" | "$system/foundation/format-changes.sh" table

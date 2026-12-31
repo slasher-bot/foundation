@@ -10,3 +10,5 @@ Usage: /<command> [<subcommand>] [<arguments>]
        /slasher help prints this help, and /help is an alias of
        /slasher help. /slasher recent [<days>] shows what was added to and
        changed in Slasher over the past days, 14 with no number.
+       /slasher upcoming shows the changes that are published and not yet
+       applied to this project.
