@@ -20,11 +20,11 @@ Trigger: When writing or changing a Slasher command, its help, or a shortcut ali
 
 **A command domain's rows live beside its skill, in `command-table-rows.md`.** A command domain is a group of root commands that share one heading, one description, and one help command in the Slasher help. Its row names the domain's help command, and its description is the one under that heading. A domain with no root command of its own name has a skill named for the domain, as `/process` for PROCESS and `/language` for LANGUAGE, and its rows live beside that skill. A package carries the rows of the domains it holds, as `imap` carries `/email`'s.
 
-**One row to a domain, and a few root commands have rows of their own.** `/features` has a row below `/feature`, `/experiments` below `/experiment`, `/contents` below `/content`, `/implementations` below `/implementation`, `/decision` below `/log`, `/note` below `/decision`, `/notes` below `/note`, `/lists` below `/list`, and `/priorities, /ps` below `/priority`, each in its domain's rows file. `/clarify, /?`, `/pros-and-cons, /??`, `/ask-again, /aa`, `/estimate-confidence, /%`, `/unattended, /!`, `/shortcuts, /sc, /:`, and `/load` have rows of their own, beside their skills, in that order at the bottom of the table. The PHASE domain has no row. Write no other root command, alias, or subcommand into a row, but `/slasher recent` and `/slasher upcoming`, whose rows are among the top rows.
+**One row to a domain, and a few root commands have rows of their own.** `/features` has a row below `/feature`, `/experiments` below `/experiment`, `/contents` below `/content`, `/implementations` below `/implementation`, `/decision` below `/log`, `/note` below `/decision`, `/notes` below `/note`, `/lists` below `/list`, and `/priorities, /ps` below `/priority`, each in its domain's rows file. `/clarify, /?`, `/pros-and-cons, /??`, `/ask-again, /aa`, `/estimate-confidence, /%`, `/unattended, /!`, `/shortcuts, /sc, /:`, and `/load` have rows of their own, beside their skills, in that order at the bottom of the table. The PHASE domain has no row. Write no other root command, alias, or subcommand into a row, but `/slasher recent-updates` and `/slasher pending-updates`, whose rows are among the top rows.
 
 **A description may open with *These commands*, as the help does.** No description opens with *This command*. Keep each row in line with the help: when a domain's heading, its help command, or its description changes in the help, change its row in the same commit.
 
-**The table's top rows are foundation's.** `plugin/command-table-header.md` holds the heading and the rows that open the table: `/slasher help`, `/slasher recent`, and `/slasher upcoming`, then each command with a shortcut alias, and `/next?`. After the three, the order is `/commands, /;`, `/recent, /.`, `/current, /'`, `/work-status, /ws`, `/conclude, /cw`, `/next, /proceed`, and `/next?`. A command of another package with a shortcut alias has its row beside its skill, as `/push, /p` and `/commit, /c` in the `git` package.
+**The table's top rows are foundation's.** `plugin/command-table-header.md` holds the heading and the rows that open the table: `/slasher help`, `/slasher recent-updates`, and `/slasher pending-updates`, then each command with a shortcut alias, and `/next?`. After the three, the order is `/commands, /;`, `/recent, /.`, `/current, /'`, `/work-status, /ws`, `/conclude, /cw`, `/next, /proceed`, and `/next?`. A command of another package with a shortcut alias has its row beside its skill, as `/push, /p` and `/commit, /c` in the `git` package.
 
 **A row with a shortcut alias names the command first and the alias after it, as `/recent, /.`.** A command with an alias and a shortcut names the alias, then the shortcut last, as `/cart, /basket, /c`. A command with two shortcuts names both, in the order they were given, as `/shortcuts, /sc, /:`. This holds in the full table and in the startup table alike.
 
@@ -36,7 +36,7 @@ Trigger: When writing or changing a Slasher command, its help, or a shortcut ali
 
 **As the operator later stated it:** Order the "other commands" section at startup in alphabetical order. Keep shortcut aliases with their commands.
 
-**The startup table's four rows stand in `plugin/command-table-startup.md`.** The `/slasher help` row also names `/help`. The `/commands, /;` row reads *Print the list of Slasher commands*. The `/recent, /.` row takes `/recent`'s description from the help. The `/current, /'` row reads *Lists the current items, features, and experiments.* The plugin build writes the sentence below them, naming every other command in alphabetical order, read without the slash and without regard to case, so the sentence is never written by hand. In the sentence, each shortcut alias stands in parentheses after its command, as `/commit (/c)`, `/clarify (/?)`, and `/shortcuts (/sc, /:)`, and keeps its place with it. The joined shortcuts table says which names are shortcut aliases. The sentence names root commands, and `/slasher recent` and `/slasher upcoming`, the two subcommands with rows, so a shortcut alias of a subcommand, as `/le` for `/prose line-edit`, is not in it.
+**The startup table's four rows stand in `plugin/command-table-startup.md`.** The `/slasher help` row also names `/help`. The `/commands, /;` row reads *Print the list of Slasher commands*. The `/recent, /.` row takes `/recent`'s description from the help. The `/current, /'` row reads *Lists the current items, features, and experiments.* The plugin build writes the sentence below them, naming every other command in alphabetical order, read without the slash and without regard to case, so the sentence is never written by hand. In the sentence, each shortcut alias stands in parentheses after its command, as `/commit (/c)`, `/clarify (/?)`, and `/shortcuts (/sc, /:)`, and keeps its place with it. The joined shortcuts table says which names are shortcut aliases. The sentence names root commands, and `/slasher recent-updates` and `/slasher pending-updates`, the two subcommands with rows, so a shortcut alias of a subcommand, as `/le` for `/prose line-edit`, is not in it.
 
 **As the operator later stated it:** Put the shortcuts next to their comand names in the startup. EG: "/?" is not printed with "/clarify".
 
@@ -1601,19 +1601,43 @@ Trigger: When writing or changing a rule file
 16. Judge a stance-establishing rule by the mindset it produces, not by surface conformance.
 17. A rule that is technically obeyed while the intended stance is absent has failed.
 
-# Slasher recent shows what was added to and changed in Slasher
+# Slasher pending-updates shows the changes not yet applied to the installation
 
-Source: system/foundation/source/slasher-recent-shows-what-was-added-to-and-changed-in-slasher.md
+Source: system/foundation/source/slasher-pending-updates-shows-the-changes-not-yet-applied-to-the-installation.md
 
-Trigger: When the operator types `/slasher recent`, or asks what is new or was recently changed in Slasher
+Trigger: When the operator types `/slasher pending-updates`, or asks which changes to Slasher are not yet applied to the project
 
-**Trigger:** When the operator types `/slasher recent`, or asks what is new or was recently changed in Slasher
+**Trigger:** When the operator types `/slasher pending-updates`, or asks which changes to Slasher are not yet applied to the project
+
+**As the operator stated it:** A "/slasher" subcommand that summarizes that changes that have not yet been applied to the current installation
+
+**`/slasher pending-updates` shows the changes to the installed packages that are published and not yet applied to the project.** The act is foundation's `pending-updates.sh`, run from the project root: `slasher/system/foundation/pending-updates.sh`, or `system/foundation/pending-updates.sh` where there is no `slasher/` directory. Print what it prints, word for word, and add nothing. It takes no words. Where any were typed, say so, and show nothing.
+
+**It takes the form `/slasher recent-updates` has.** New commands come first, each with its description, then one row for each change, oldest first: its day, its package, and the change. A change is dated by the day it was made, since no update has brought it. A command is new where the project holds no command of its name.
+
+**It applies nothing.** The script reads the installed version of each package from the project's git history, and compares it with the version the package's repository publishes. It copies a changed package's history to a temporary directory, and deletes the copy. The project's files and git history are left untouched. Do not run an update after it, and do not offer one.
+
+**It covers the installed packages, and says what it could not check.** A package whose repository cannot be reached, or whose installed version the git history does not record, is named as not checked. A package whose published history no longer holds the installed version is named as different, and its changes are not listed. Where every package was checked and none has a change, the script says that every installed package is up to date. In the Slasher source, no package is installed, and the script says so.
+
+**As the operator later stated it:** Change "/slasher recent" to "/slasher recent-updates". Change "/slasher upcoming" to "/slasher pending-updates"
+
+**Why:** an update changes the rules an operator's sessions follow. Seeing the changes first lets the operator decide when to take them. A package that was not checked and one that is up to date call for different acts, so the script never reports one as the other.
+
+**How to apply:** on `/slasher pending-updates`, run the script from the project root, and print what it printed.
+
+# Slasher recent-updates shows what was added to and changed in Slasher
+
+Source: system/foundation/source/slasher-recent-updates-shows-what-was-added-to-and-changed-in-slasher.md
+
+Trigger: When the operator types `/slasher recent-updates`, or asks what is new or was recently changed in Slasher
+
+**Trigger:** When the operator types `/slasher recent-updates`, or asks what is new or was recently changed in Slasher
 
 **As the operator stated it:** A "/slasher recent [<date>]" command that shows recent additions and changes to Slasher
 
 **As the operator later stated it:** The input is not the date, but the number of days back. It should default to the past 14 days.
 
-**`/slasher recent [<days>]` shows what was added to and changed in Slasher over the past days, 14 where no number is given.** The act is foundation's `recent-changes.sh`, run from the project root: `slasher/system/foundation/recent-changes.sh 30`, or `system/foundation/recent-changes.sh 30` where there is no `slasher/` directory. Print what it prints, word for word, and add nothing. The first day is covered whole, from its midnight in local time.
+**`/slasher recent-updates [<days>]` shows what was added to and changed in Slasher over the past days, 14 where no number is given.** The act is foundation's `recent-updates.sh`, run from the project root: `slasher/system/foundation/recent-updates.sh 30`, or `system/foundation/recent-updates.sh 30` where there is no `slasher/` directory. Print what it prints, word for word, and add nothing. The first day is covered whole, from its midnight in local time.
 
 **New commands come first, then the changes, oldest first.** A command is new where it is in the packages now and was not when the period started. Each is printed as it is typed, with its description. Where Slasher was installed within the period, every command would be new, so none is listed. Each change is one row: its day, its package, and the change. A change made to several packages on one day is one row, with the packages counted where there are more than three.
 
@@ -1623,33 +1647,13 @@ Trigger: When the operator types `/slasher recent`, or asks what is new or was r
 
 **The days are a whole number, from 1 up.** Where the words typed are anything else, such as a date, the script says what it takes, and shows nothing. Report its message. Do not turn the words into a number.
 
-**It is not `/recent`.** `/recent` reports the project's own work, and what is next. `/slasher recent` reports on Slasher itself.
+**It is not `/recent`.** `/recent` reports the project's own work, and what is next. `/slasher recent-updates` reports on Slasher itself.
+
+**As the operator later stated it:** Change "/slasher recent" to "/slasher recent-updates". Change "/slasher upcoming" to "/slasher pending-updates"
 
 **Why:** an update changes the commands and rules an operator works with, and its report is gone once the session that ran it ends. The project's history keeps each change an update brought, so the operator can ask what is new at any time.
 
-**How to apply:** on `/slasher recent [<days>]`, run the script from the project root with the number typed, or with none, and print what it printed.
-
-# Slasher upcoming shows the changes not yet applied to the installation
-
-Source: system/foundation/source/slasher-upcoming-shows-the-changes-not-yet-applied-to-the-installation.md
-
-Trigger: When the operator types `/slasher upcoming`, or asks which changes to Slasher are not yet applied to the project
-
-**Trigger:** When the operator types `/slasher upcoming`, or asks which changes to Slasher are not yet applied to the project
-
-**As the operator stated it:** A "/slasher" subcommand that summarizes that changes that have not yet been applied to the current installation
-
-**`/slasher upcoming` shows the changes to the installed packages that are published and not yet applied to the project.** The act is foundation's `upcoming-changes.sh`, run from the project root: `slasher/system/foundation/upcoming-changes.sh`, or `system/foundation/upcoming-changes.sh` where there is no `slasher/` directory. Print what it prints, word for word, and add nothing. It takes no words. Where any were typed, say so, and show nothing.
-
-**It takes the form `/slasher recent` has.** New commands come first, each with its description, then one row for each change, oldest first: its day, its package, and the change. A change is dated by the day it was made, since no update has brought it. A command is new where the project holds no command of its name.
-
-**It applies nothing.** The script reads the installed version of each package from the project's git history, and compares it with the version the package's repository publishes. It copies a changed package's history to a temporary directory, and deletes the copy. The project's files and git history are left untouched. Do not run an update after it, and do not offer one.
-
-**It covers the installed packages, and says what it could not check.** A package whose repository cannot be reached, or whose installed version the git history does not record, is named as not checked. A package whose published history no longer holds the installed version is named as different, and its changes are not listed. Where every package was checked and none has a change, the script says that every installed package is up to date. In the Slasher source, no package is installed, and the script says so.
-
-**Why:** an update changes the rules an operator's sessions follow. Seeing the changes first lets the operator decide when to take them. A package that was not checked and one that is up to date call for different acts, so the script never reports one as the other.
-
-**How to apply:** on `/slasher upcoming`, run the script from the project root, and print what it printed.
+**How to apply:** on `/slasher recent-updates [<days>]`, run the script from the project root with the number typed, or with none, and print what it printed.
 
 # The clip command copies only the body of the text being worked on
 

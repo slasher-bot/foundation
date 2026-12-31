@@ -1,7 +1,7 @@
 #!/bin/sh
 # Usage:
 #
-#   slasher/system/foundation/recent-changes.sh [<days>]
+#   slasher/system/foundation/recent-updates.sh [<days>]
 #
 # Run from the project root. Prints, in markdown, what was added to and changed in Slasher over the
 # past days, 14 where no number is given: the new commands, then a table of the changes, oldest
@@ -120,8 +120,8 @@ if [ -n "$earlier" ]; then
   commands_at HEAD | while IFS= read -r name; do
     printf '%s\n' "$earlier" | grep -qxF -e "$name" && continue
     path=$(git ls-tree -r --name-only HEAD -- "$system" | grep -F "/skills/$name/SKILL.md" | head -1)
-    git show "HEAD:$path" | "$system/foundation/format-changes.sh" command "$name"
-  done | "$system/foundation/format-changes.sh" commands
+    git show "HEAD:$path" | "$system/foundation/format-updates.sh" command "$name"
+  done | "$system/foundation/format-updates.sh" commands
 fi
 
-printf '%s\n' "$rows" | "$system/foundation/format-changes.sh" table
+printf '%s\n' "$rows" | "$system/foundation/format-updates.sh" table

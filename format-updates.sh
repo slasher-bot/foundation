@@ -1,13 +1,13 @@
 #!/bin/sh
-# Print new commands and changes to Slasher in markdown, in the one form recent-changes.sh and
-# upcoming-changes.sh share.
+# Print new commands and changes to Slasher in markdown, in the one form recent-updates.sh and
+# pending-updates.sh share.
 #
 # Invocation: those two scripts run it. Nobody types it, which is recorded here because a script
 # that is typed carries a usage line.
 #
-#   format-changes.sh command <name>    print one command's line. Its SKILL.md is on standard input
-#   format-changes.sh commands          print the commands' section. The lines are on standard input
-#   format-changes.sh table             print the table of changes. Standard input holds one line for
+#   format-updates.sh command <name>    print one command's line. Its SKILL.md is on standard input
+#   format-updates.sh commands          print the commands' section. The lines are on standard input
+#   format-updates.sh table             print the table of changes. Standard input holds one line for
 #                                       each change to a package: day, package, and change, separated
 #                                       by tabs, in the order the rows take
 set -e
@@ -50,7 +50,7 @@ case $1 in
     ;;
 
   *)
-    echo "Usage: format-changes.sh command <name>|commands|table" >&2
+    echo "Usage: format-updates.sh command <name>|commands|table" >&2
     exit 1
     ;;
 esac

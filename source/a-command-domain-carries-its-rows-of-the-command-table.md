@@ -4,11 +4,11 @@
 
 **A command domain's rows live beside its skill, in `command-table-rows.md`.** A command domain is a group of root commands that share one heading, one description, and one help command in the Slasher help. Its row names the domain's help command, and its description is the one under that heading. A domain with no root command of its own name has a skill named for the domain, as `/process` for PROCESS and `/language` for LANGUAGE, and its rows live beside that skill. A package carries the rows of the domains it holds, as `imap` carries `/email`'s.
 
-**One row to a domain, and a few root commands have rows of their own.** `/features` has a row below `/feature`, `/experiments` below `/experiment`, `/contents` below `/content`, `/implementations` below `/implementation`, `/decision` below `/log`, `/note` below `/decision`, `/notes` below `/note`, `/lists` below `/list`, and `/priorities, /ps` below `/priority`, each in its domain's rows file. `/clarify, /?`, `/pros-and-cons, /??`, `/ask-again, /aa`, `/estimate-confidence, /%`, `/unattended, /!`, `/shortcuts, /sc, /:`, and `/load` have rows of their own, beside their skills, in that order at the bottom of the table. The PHASE domain has no row. Write no other root command, alias, or subcommand into a row, but `/slasher recent` and `/slasher upcoming`, whose rows are among the top rows.
+**One row to a domain, and a few root commands have rows of their own.** `/features` has a row below `/feature`, `/experiments` below `/experiment`, `/contents` below `/content`, `/implementations` below `/implementation`, `/decision` below `/log`, `/note` below `/decision`, `/notes` below `/note`, `/lists` below `/list`, and `/priorities, /ps` below `/priority`, each in its domain's rows file. `/clarify, /?`, `/pros-and-cons, /??`, `/ask-again, /aa`, `/estimate-confidence, /%`, `/unattended, /!`, `/shortcuts, /sc, /:`, and `/load` have rows of their own, beside their skills, in that order at the bottom of the table. The PHASE domain has no row. Write no other root command, alias, or subcommand into a row, but `/slasher recent-updates` and `/slasher pending-updates`, whose rows are among the top rows.
 
 **A description may open with *These commands*, as the help does.** No description opens with *This command*. Keep each row in line with the help: when a domain's heading, its help command, or its description changes in the help, change its row in the same commit.
 
-**The table's top rows are foundation's.** `plugin/command-table-header.md` holds the heading and the rows that open the table: `/slasher help`, `/slasher recent`, and `/slasher upcoming`, then each command with a shortcut alias, and `/next?`. After the three, the order is `/commands, /;`, `/recent, /.`, `/current, /'`, `/work-status, /ws`, `/conclude, /cw`, `/next, /proceed`, and `/next?`. A command of another package with a shortcut alias has its row beside its skill, as `/push, /p` and `/commit, /c` in the `git` package.
+**The table's top rows are foundation's.** `plugin/command-table-header.md` holds the heading and the rows that open the table: `/slasher help`, `/slasher recent-updates`, and `/slasher pending-updates`, then each command with a shortcut alias, and `/next?`. After the three, the order is `/commands, /;`, `/recent, /.`, `/current, /'`, `/work-status, /ws`, `/conclude, /cw`, `/next, /proceed`, and `/next?`. A command of another package with a shortcut alias has its row beside its skill, as `/push, /p` and `/commit, /c` in the `git` package.
 
 **A row with a shortcut alias names the command first and the alias after it, as `/recent, /.`.** A command with an alias and a shortcut names the alias, then the shortcut last, as `/cart, /basket, /c`. A command with two shortcuts names both, in the order they were given, as `/shortcuts, /sc, /:`. This holds in the full table and in the startup table alike.
 
@@ -20,7 +20,7 @@
 
 **As the operator later stated it:** Order the "other commands" section at startup in alphabetical order. Keep shortcut aliases with their commands.
 
-**The startup table's four rows stand in `plugin/command-table-startup.md`.** The `/slasher help` row also names `/help`. The `/commands, /;` row reads *Print the list of Slasher commands*. The `/recent, /.` row takes `/recent`'s description from the help. The `/current, /'` row reads *Lists the current items, features, and experiments.* The plugin build writes the sentence below them, naming every other command in alphabetical order, read without the slash and without regard to case, so the sentence is never written by hand. In the sentence, each shortcut alias stands in parentheses after its command, as `/commit (/c)`, `/clarify (/?)`, and `/shortcuts (/sc, /:)`, and keeps its place with it. The joined shortcuts table says which names are shortcut aliases. The sentence names root commands, and `/slasher recent` and `/slasher upcoming`, the two subcommands with rows, so a shortcut alias of a subcommand, as `/le` for `/prose line-edit`, is not in it.
+**The startup table's four rows stand in `plugin/command-table-startup.md`.** The `/slasher help` row also names `/help`. The `/commands, /;` row reads *Print the list of Slasher commands*. The `/recent, /.` row takes `/recent`'s description from the help. The `/current, /'` row reads *Lists the current items, features, and experiments.* The plugin build writes the sentence below them, naming every other command in alphabetical order, read without the slash and without regard to case, so the sentence is never written by hand. In the sentence, each shortcut alias stands in parentheses after its command, as `/commit (/c)`, `/clarify (/?)`, and `/shortcuts (/sc, /:)`, and keeps its place with it. The joined shortcuts table says which names are shortcut aliases. The sentence names root commands, and `/slasher recent-updates` and `/slasher pending-updates`, the two subcommands with rows, so a shortcut alias of a subcommand, as `/le` for `/prose line-edit`, is not in it.
 
 **As the operator later stated it:** Put the shortcuts next to their comand names in the startup. EG: "/?" is not printed with "/clarify".
 
@@ -34,7 +34,7 @@
 
 ## History
 
-Until Wed Dec 30 2026 no subcommand but `/slasher help` had a row, and the startup sentence named root commands only. The operator added `/slasher recent` and `/slasher upcoming`.
+Until Wed Dec 30 2026 no subcommand but `/slasher help` had a row, and the startup sentence named root commands only. The operator added `/slasher recent-updates` and `/slasher pending-updates`.
 
 Until Thu Dec 3 2026 there was no `/priority` domain, and `/priorities, /ps` had no row.
 
@@ -164,3 +164,4 @@ Changed by Scott Bellware on Thu Dec 3 2026 at 14:30:17 PT
 Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT
 Changed by Scott Bellware on Mon Dec 14 2026 at 12:04:12 PT
 Changed by Scott Bellware on Wed Dec 30 2026 at 22:04:15 PT
+Changed by Scott Bellware on Wed Dec 30 2026 at 22:09:28 PT

@@ -15,9 +15,9 @@ SLASHER
   and changed, and what is not yet applied to this project.
 
   /slasher                         Offer topics to learn about
-  /slasher recent [<days>]         Show what was added to and changed in
+  /slasher recent-updates [<days>] Show what was added to and changed in
                                    Slasher over the past days, 14 with no
                                    number
-  /slasher upcoming                Show the changes that are published and
+  /slasher pending-updates         Show the changes that are published and
                                    not yet applied to this project
   /slasher help, /help             Print this help

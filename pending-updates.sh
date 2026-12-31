@@ -1,7 +1,7 @@
 #!/bin/sh
 # Usage:
 #
-#   slasher/system/foundation/upcoming-changes.sh
+#   slasher/system/foundation/pending-updates.sh
 #
 # Run from the root of a project that installs Slasher. Prints, in markdown, the changes to the
 # installed packages that are published and not yet applied to the project: the new commands, then a
@@ -22,7 +22,7 @@ fi
 
 if [ ! -d slasher/system ]; then
   if [ -d system/foundation ]; then
-    echo "This is the Slasher source. No package is installed here, so nothing is upcoming."
+    echo "This is the Slasher source. No package is installed here, so nothing is pending."
     exit 0
   fi
   echo "Run this from the root of a project that installs Slasher." >&2
@@ -93,9 +93,9 @@ compare() {
   git -C "$copy" ls-tree -r --name-only master | sed -n 's|^skills/\([^/]*\)/SKILL\.md$|\1|p' |
     while IFS= read -r name; do
       grep -qxF -e "$name" "$work/present" && continue
-      git -C "$copy" show "master:skills/$name/SKILL.md" | slasher/system/foundation/format-changes.sh command "$name"
+      git -C "$copy" show "master:skills/$name/SKILL.md" | slasher/system/foundation/format-updates.sh command "$name"
     done > "$found/commands"
-  echo upcoming > "$found/result"
+  echo pending > "$found/result"
 }
 
 find slasher/system -path '*/skills/*/SKILL.md' | sed 's|.*/skills/\([^/]*\)/SKILL\.md$|\1|' > "$work/present"
@@ -122,19 +122,19 @@ with_result() {
   done | awk '{ line = line (NR > 1 ? ", " : "") $0 } END { print line }'
 }
 
-upcoming=$(with_result upcoming)
+pending=$(with_result pending)
 unreached=$(with_result unreached)
 unrecorded=$(with_result unrecorded)
 replaced=$(with_result replaced)
 
 separator=
-if [ -n "$upcoming" ]; then
-  echo "What is upcoming in Slasher: changes published, and not yet applied to this project."
-  cat "$work"/packages/*/commands 2> /dev/null | slasher/system/foundation/format-changes.sh commands
-  cat "$work"/packages/*/rows 2> /dev/null | sort -s -n -k1,1 | cut -f2- | slasher/system/foundation/format-changes.sh table
+if [ -n "$pending" ]; then
+  echo "What is pending in Slasher: changes published, and not yet applied to this project."
+  cat "$work"/packages/*/commands 2> /dev/null | slasher/system/foundation/format-updates.sh commands
+  cat "$work"/packages/*/rows 2> /dev/null | sort -s -n -k1,1 | cut -f2- | slasher/system/foundation/format-updates.sh table
   separator=yes
 elif [ -z "$unreached$unrecorded$replaced" ]; then
-  echo "Nothing is upcoming. Every installed package is up to date."
+  echo "Nothing is pending. Every installed package is up to date."
 fi
 
 note() {
