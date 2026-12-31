@@ -1,6 +1,8 @@
 | Command | Description |
 |---|---|
 | `/slasher help` | Print the help of every Slasher command |
+| `/slasher recent` | Shows what was added to and changed in Slasher over the past days, 14 where no number is given. |
+| `/slasher upcoming` | Shows the changes to Slasher that are published and not yet applied to this project. |
 | `/commands, /;` | Print this table |
 | `/recent, /.` | Brief summary of recent work, and what's next. |
 | `/current, /'` | Lists the current items, then the current features and experiments. |

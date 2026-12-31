@@ -8,7 +8,16 @@ Usage: /<command> [<subcommand>] [<arguments>]
        /; is an alias of /commands. /shortcuts
        prints the shortcuts table, and /sc and /: are aliases of /shortcuts.
        /slasher help prints this help, and /help is an alias of
-       /slasher help. /slasher recent [<days>] shows what was added to and
-       changed in Slasher over the past days, 14 with no number.
-       /slasher upcoming shows the changes that are published and not yet
-       applied to this project.
+       /slasher help.
+
+SLASHER
+  These commands are about Slasher itself: its help, what was recently added
+  and changed, and what is not yet applied to this project.
+
+  /slasher                         Offer topics to learn about
+  /slasher recent [<days>]         Show what was added to and changed in
+                                   Slasher over the past days, 14 with no
+                                   number
+  /slasher upcoming                Show the changes that are published and
+                                   not yet applied to this project
+  /slasher help, /help             Print this help
